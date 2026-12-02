@@ -23,14 +23,15 @@
 </style>
 <style>
 /* BIO: two-column layout (desktop) */
-.bio-mark{margin-bottom:2.5rem;}
+.bio-section { position:relative; padding-top:2rem !important; }
+
 .bio-wrap{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:4rem;align-items:start;}
 .bio-col-text > center{text-align:left;}
 .bio-col-text .bio-text:last-of-type{margin-bottom:0;}
 .bio-col-djs .warmup-box{margin-top:0;position:sticky;top:6.5rem;}
 /* BIO: single column (mobile / tablet) */
 @media(max-width:900px){
-  .bio-mark{margin-bottom:1.25rem;}
+  .bio-section { padding-top:1.5rem !important; }
   .bio-wrap{grid-template-columns:1fr;gap:2rem;}
   .bio-col-text > center{text-align:center;}
   .bio-col-djs .warmup-box{position:static;}
@@ -55,24 +56,97 @@ a.rel-card, .gallery-item, .rider-img-wrap, .event-flyer {
 }
 .tilt-active > .tilt-glare { opacity: 1; }
 
-/* EVENTO DESTACADO: tarjeta + flyer */
-.event-feature { display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); margin: 1rem 0 1.5rem; }
-.event-card--feature { padding: 2.5rem; justify-content: flex-start; }
-.event-card--feature .event-kicker { margin: 0 0 1.5rem; font-size: 10px; font-weight: 600; letter-spacing: .3em; text-transform: uppercase; color: var(--muted); }
-.event-card--feature .event-kicker span { margin: 0; font-size: inherit; font-weight: inherit; color: inherit; }
-.event-card--feature h3 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); line-height: 1.05; letter-spacing: -.02em; margin-bottom: 1rem; }
-.event-card--feature h4 { font-size: 1.15rem; font-weight: 600; color: var(--white); margin: 0; }
-.event-card--feature p { font-size: 14px; margin: .35rem 0 0; }
-.event-card--feature .event-date { font-size: clamp(2.2rem, 5vw, 3.4rem); letter-spacing: -.03em; line-height: 1; margin: 2.5rem 0 1.5rem; }
-.event-card--feature .event-btn { margin-top: 0; }
-.event-card--feature .event-spacer { flex: 1 1 auto; }
-.event-flyer { background: var(--black); cursor: pointer; overflow: hidden; }
-.event-flyer img { display: block; width: 100%; height: auto; }
-.event-flyer-hint { display: block; text-align: center; padding: 9px; font-size: 9px; letter-spacing: .14em; text-transform: uppercase; color: var(--teal); background: rgba(45,212,191,.08); }
-@media (max-width: 900px) {
-  .event-feature { grid-template-columns: 1fr; }
-  .event-card--feature { padding: 1.75rem; }
+/* NEXT GIGS: compact section, title aligned with event card */
+section#dates { padding-top: 2rem !important; padding-bottom: 2rem !important; min-height: 0 !important; height: auto !important; }
+#dates > .section-inner { width: 100%; max-width: 860px; margin: 0 auto; box-sizing: border-box; padding-block: 0; min-height: 0; }
+#dates h2.section-title { margin: 0 0 1.15rem; padding: 0; font-size: clamp(1.7rem, 3vw, 2.5rem); line-height: 1.15; }
+@media (max-width: 680px) {
+  section#dates { padding-top: 1.5rem !important; padding-bottom: 1.5rem !important; }
+  #dates > .section-inner { max-width: 440px; }
+  #dates h2.section-title { margin-bottom: .85rem; }
 }
+/* EVENTO DESTACADO: tarjeta compacta + flyer completo */
+#dates .event-feature { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,215px) minmax(0,215px); align-items:stretch; gap:1px; background:var(--border); border:1px solid var(--border); width:100%; max-width:860px; box-sizing:border-box; margin:0 auto; }
+#dates .event-card--feature { display:flex; flex-direction:column; align-items:flex-start; justify-content:center; min-width:0; min-height:0; height:auto; padding:clamp(1.25rem,3vw,2rem); box-sizing:border-box; }
+#dates .event-card--feature .event-kicker { margin:0 0 .85rem; font-size:10px; font-weight:600; letter-spacing:.3em; text-transform:uppercase; color:var(--muted); }
+#dates .event-card--feature .event-kicker span { margin:0; font-size:inherit; font-weight:inherit; color:inherit; }
+#dates .event-card--feature h3 { font-size:clamp(1.5rem,2.5vw,2.1rem); line-height:1.12; letter-spacing:-.02em; margin:0 0 .65rem; }
+#dates .event-card--feature h4 { font-size:1.05rem; font-weight:600; color:var(--white); margin:0; }
+#dates .event-card--feature p { font-size:14px; margin:.35rem 0 0; }
+#dates .event-card--feature .event-date { font-size:clamp(1.8rem,3vw,2.5rem); letter-spacing:-.03em; line-height:1; margin:1.5rem 0 1rem; }
+#dates .event-card--feature .event-btn { margin-top:0; align-self:flex-start; }
+#dates .event-card--feature .event-spacer { display:none; }
+#dates .event-flyer { display:flex; flex-direction:column; justify-content:center; min-width:0; background:var(--black); cursor:pointer; overflow:hidden; }
+#dates .event-flyer img { display:block; width:100%; height:auto; aspect-ratio:1080 / 1312; object-fit:contain; }
+#dates .event-flyer-hint { display:block; text-align:center; padding:8px 3px; font-size:8px; letter-spacing:.08em; text-transform:uppercase; color:var(--teal); background:rgba(45,212,191,.08); }
+@media (max-width:680px) {
+  #dates .event-feature { grid-template-columns:repeat(2,minmax(0,1fr)); max-width:440px; }
+  #dates .event-card--feature { grid-column:1 / -1; padding:1.25rem; }
+  #dates .event-flyer { width:100%; }
+  #dates .event-flyer img { max-height:none; }
+}
+</style>
+<style>
+/* Original brand arrow replaces the decorative section-title bullet. */
+h2.section-title { position:relative; }
+h2.section-title::before { content:none !important; display:none !important; }
+h2.section-title .section-arrow { display:inline-block; width:.85em; height:1em; object-fit:contain; vertical-align:-.08em; margin:0 .32em 0 0; flex-shrink:0; }
+</style>
+<style>
+/* GALLERY: compact vertical spacing, without changing photo sizes */
+section#gallery { padding-top: 2rem !important; padding-bottom: 2rem !important; min-height: 0 !important; height: auto !important; }
+#gallery > .section-inner { padding-block: 0; min-height: 0; }
+#gallery .gallery-strip { margin-block: 0; }
+@media (max-width: 700px) {
+  section#gallery { padding-top: 1.5rem !important; padding-bottom: 1.5rem !important; }
+}
+</style>
+<style>
+/* Compact spacing system — content sections only; hero and navigation unchanged. */
+:root { --content-section-space: 2rem; --content-title-gap: 1.15rem; }
+section#dates, section#bio.bio-section, section#gallery, section#music,
+section#releases, section#rider, section#booking {
+  padding-block: var(--content-section-space) !important;
+  min-height: 0 !important;
+  height: auto !important;
+}
+:is(#dates, #gallery, #music, #releases, #rider, #booking) > .section-inner {
+  padding-block: 0 !important;
+  margin-block: 0 !important;
+  min-height: 0 !important;
+}
+:is(#dates, #bio, #music, #releases, #rider, #booking) h2.section-title {
+  margin-block: 0 var(--content-title-gap) !important;
+  padding-block: 0 !important;
+  font-size: clamp(1.7rem, 3vw, 2.5rem);
+  line-height: 1.15;
+}
+#bio .bio-heading { max-width: 1180px; margin: 0 auto; }
+#bio .bio-wrap { gap: 2.5rem; }
+#bio .bio-col-text > center > .reveal { margin-top: 1rem !important; }
+#music .ach-strip { margin-block: 0 1rem !important; }
+#music .music-grid, #releases .releases-row, #rider .rider-layout,
+#booking .booking-grid { margin-block: 0 !important; }
+#booking .booking-info-row { margin-top: 1.25rem !important; margin-bottom: 0 !important; }
+footer.footer { padding-block: 1.5rem !important; min-height: 0; }
+@media (max-width: 700px) {
+  :root { --content-section-space: 1.5rem; --content-title-gap: .85rem; }
+  #bio .bio-wrap { gap: 1.25rem; }
+  footer.footer { padding-block: 1.25rem !important; }
+}
+</style>
+<style>
+/* Anchor navigation: keep section headings below the fixed menu. */
+html { scroll-padding-top: var(--nav-anchor-offset, 100px) !important; scroll-behavior: auto !important; }
+section[id] { scroll-margin-top: 0 !important; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto !important; } }
+</style>
+<style>
+/* Resident Advisor: centered under the biography, slightly wider without stretching the logo. */
+#bio .bio-col-text > center { text-align: center !important; }
+#bio .bio-col-text > center > .reveal { display: flex; justify-content: center; }
+#bio .ra-link { display: inline-flex !important; align-items: center; justify-content: center; box-sizing: border-box; width: auto !important; padding-inline: 9px !important; background: #fff; border-radius: 8px; overflow: hidden; }
+#bio .ra-link img { display: block; flex-shrink: 0; object-fit: contain; }
 </style>
 </head>
 <body>
@@ -85,6 +159,8 @@ a.rel-card, .gallery-item, .rider-img-wrap, .event-flyer {
 <nav class="nav">
   <div class="nav-logo"><img src="images/logos/nombre.png" alt="Daniel Chica"></div>
   <div class="nav-links">
+    <a href="#dates" data-en>Next Dates</a>
+    <a href="#dates" data-es>Próximas Fechas</a>
     <a href="#bio" data-en>Bio</a>
     <a href="#bio" data-es>Bio</a>
     <a href="#music" data-en>Music</a>
@@ -93,8 +169,6 @@ a.rel-card, .gallery-item, .rider-img-wrap, .event-flyer {
     <a href="#releases" data-es>Releases</a>
     <a href="#rider" data-en>Rider</a>
     <a href="#rider" data-es>Rider</a>
-    <a href="#dates" data-en>Dates</a>
-    <a href="#dates" data-es>Fechas</a>
     <a href="#booking" data-en>Booking Contact</a>
     <a href="#booking" data-es>Contacto</a>
   </div>
@@ -126,8 +200,8 @@ a.rel-card, .gallery-item, .rider-img-wrap, .event-flyer {
 <!-- NEXT EVENTS -->
 <section id="dates" style="background:rgba(45,212,191,0.02);">
   <div class="section-inner">
-    <h2 class="section-title" data-en>Next Gigs</h2>
-    <h2 class="section-title" data-es>Próximos Eventos</h2>
+    <h2 class="section-title" data-en><img class="section-arrow" src="images/logos/flecha.png" alt="" aria-hidden="true">Next Gigs</h2>
+    <h2 class="section-title" data-es><img class="section-arrow" src="images/logos/flecha.png" alt="" aria-hidden="true">Próximos Eventos</h2>
 
     <!-- EVENTO DESTACADO: One Festival, Manizales -->
     <div class="event-feature">
@@ -144,20 +218,27 @@ a.rel-card, .gallery-item, .rider-img-wrap, .event-flyer {
         </a>
       </div>
       <div class="event-flyer" role="button" tabindex="0" aria-label="One Festival, Manizales, 03.01.2027"
-           onclick="openLb('images/one-festival-2027.jpg')"
-           onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLb('images/one-festival-2027.jpg')}">
-        <img src="images/one-festival-2027.jpg" alt="Daniel Chica en One Festival, Ecoparque Los Yarumos, Manizales, 03 de enero de 2027">
+           onclick="openLb('images/onefestival.jpg')"
+           onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLb('images/onefestival.jpg')}">
+        <img src="images/onefestival.jpg" alt="Daniel Chica en One Festival, Ecoparque Los Yarumos, Manizales, 03 de enero de 2027">
+        <span class="event-flyer-hint"><span data-en>&#9650; Click to enlarge</span><span data-es>&#9650; Click para ampliar</span></span>
+      </div>
+      <div class="event-flyer" role="button" tabindex="0" aria-label="One Festival — Line up"
+           onclick="openLb('images/line up.jpg')"
+           onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLb('images/line up.jpg')}">
+        <img src="images/line up.jpg" alt="One Festival — Line up oficial, 03 de enero de 2027">
         <span class="event-flyer-hint"><span data-en>&#9650; Click to enlarge</span><span data-es>&#9650; Click para ampliar</span></span>
       </div>
     </div>
   </div>
 </section>
 <!-- BIO -->
-<section class="bio-section">
-      <center class="bio-mark"><br>
-          <img class="hero-iso" src="images/logos/flecha.png" alt="">
-      </center>
-  <div class="bio-wrap">
+<section id="bio" class="bio-section">
+  <div class="bio-heading">
+    <h2 class="section-title" data-en><img class="section-arrow" src="images/logos/flecha.png" alt="" aria-hidden="true">Bio</h2>
+    <h2 class="section-title" data-es><img class="section-arrow" src="images/logos/flecha.png" alt="" aria-hidden="true">Biografía</h2>
+  </div>
+<div class="bio-wrap">
     <div class="bio-col bio-col-text">
         <p class="bio-text reveal" data-en>Daniel, Telematics Engineer and a true dance floor artist. Based in <strong>Madrid (ESP)</strong> but originally from <strong>Manizales (COL)</strong>, he has built a solid career in the electronic music scene since his beginnings in <strong>2011</strong>. His sound masterfully combines elements of <strong>Minimal, House, Tech and Dance Music</strong>, delivering high-energy hybrid sets specially designed for clubs and festivals.</p>
         <p class="bio-text reveal" data-es>Daniel, Ingeniero en Telemática y un verdadero artista de pista de baile. Radicado en <strong>Madrid (ESP)</strong> pero originario de <strong>Manizales (COL)</strong>, ha construido una sólida carrera en la escena de la música electrónica desde sus inicios en <strong>2011</strong>. Su sonido combina magistralmente elementos de <strong>Minimal, House, Tech y Dance Music</strong>, ofreciendo sets híbridos de alta energía especialmente diseñados para clubs y festivales.</p>
@@ -192,10 +273,10 @@ a.rel-card, .gallery-item, .rider-img-wrap, .event-flyer {
 </section>
 
 <!-- GALLERY -->
-<section style="padding-top:5rem;padding-bottom:5rem;">
+<section id="gallery">
   <div class="section-inner">
     <div class="gallery-strip reveal" id="gallery-grid"></div>
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:1.25rem;" class="reveal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:.85rem;" class="reveal">
       <a href="https://drive.google.com/drive/folders/1P6M6rJTELRHQN9VsRq4sX9GNBZLvd_pJ?usp=sharing" target="_blank" style="display:inline-flex;align-items:center;gap:8px;background:var(--teal);color:var(--black);padding:8px 20px;font-size:9px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;transition:opacity .2s;" onmouseover="this.style.opacity='.8'" onmouseout="this.style.opacity='1'">
         <span data-en>&#8595; Download Assets</span>
         <span data-es>&#8595; Descargar Assets</span>
@@ -209,8 +290,8 @@ a.rel-card, .gallery-item, .rider-img-wrap, .event-flyer {
 <!-- MUSIC -->
 <section id="music">
   <div class="section-inner">
-    <h2 class="section-title reveal" data-en>Music</h2>
-    <h2 class="section-title reveal" data-es>Música</h2>
+    <h2 class="section-title reveal" data-en><img class="section-arrow" src="images/logos/flecha.png" alt="" aria-hidden="true">Music</h2>
+    <h2 class="section-title reveal" data-es><img class="section-arrow" src="images/logos/flecha.png" alt="" aria-hidden="true">Música</h2>
 
     <div class="ach-strip reveal">
           <div class="ach-item">
@@ -246,7 +327,7 @@ a.rel-card, .gallery-item, .rider-img-wrap, .event-flyer {
 <!-- RELEASES -->
 <section id="releases">
   <div class="section-inner">
-    <h2 class="section-title reveal">Releases</h2>
+    <h2 class="section-title reveal"><img class="section-arrow" src="images/logos/flecha.png" alt="" aria-hidden="true">Releases</h2>
     <div class="releases-row reveal">
       <a class="rel-card" href="https://www.beatport.com/es/track/housy-own/30504890" target="_blank">
         <div class="rel-cover"><img src="images/releases/degree.png" alt="Housy Own - Degree Records"></div>
@@ -300,14 +381,15 @@ a.rel-card, .gallery-item, .rider-img-wrap, .event-flyer {
         <div class="rel-overlay"><div class="rel-title">Ritual Drift</div><div class="rel-label-name">Daniel Chica</div><div class="rel-bp-link" style="color:#1da0c3;"><svg viewBox="0 0 24 24"><path d="M0 18.75l.008-9.38 3-1.72v9.38L0 18.75zm4.5-10.84l3-1.72v12.56l-3-1.72V7.91zm4.5-2.6l3-1.72v17.16l-3-1.72V5.31zm4.5-2.59l3 1.72v15.44l-3 1.72V2.72zm4.5 2.59l3 1.72v12.56l-3-1.72V5.31zm4.5 2.6V18.75l-3 1.72V7.91l3-1z"/></svg> Bandcamp ↗</div></div>
       </a>
     </div>
-  </div>-->
+-->
+  </div>
 </section>
 
 <!-- RIDER -->
 <section id="rider">
   <div class="section-inner">
-    <h2 class="section-title reveal" data-en>Rider & Setup</h2>
-    <h2 class="section-title reveal" data-es>Equipamiento</h2>
+    <h2 class="section-title reveal" data-en><img class="section-arrow" src="images/logos/flecha.png" alt="" aria-hidden="true">Rider & Setup</h2>
+    <h2 class="section-title reveal" data-es><img class="section-arrow" src="images/logos/flecha.png" alt="" aria-hidden="true">Equipamiento</h2>
     <div class="rider-layout reveal">
       <div class="rider-cols">
         <div class="rider-card">
@@ -337,8 +419,8 @@ a.rel-card, .gallery-item, .rider-img-wrap, .event-flyer {
 <!-- BOOKING -->
 <section id="booking">
   <div class="section-inner">
-    <h2 class="section-title reveal" data-en>Contact</h2>
-    <h2 class="section-title reveal" data-es>Contacto</h2>
+    <h2 class="section-title reveal" data-en><img class="section-arrow" src="images/logos/flecha.png" alt="" aria-hidden="true">Contact</h2>
+    <h2 class="section-title reveal" data-es><img class="section-arrow" src="images/logos/flecha.png" alt="" aria-hidden="true">Contacto</h2>
     <div class="booking-grid reveal">
       <form class="booking-form" action="https://formspree.io/f/mdalbkwv" method="POST">
         <input class="finput" type="email" name="email" placeholder="Email">
@@ -392,6 +474,44 @@ a.rel-card, .gallery-item, .rider-img-wrap, .event-flyer {
   <div class="footer-copy">Daniel Chica &copy; 2026 &mdash; Press Kit</div>
 </footer>
 
+<script>
+/* Navigation: intercept at window capture BEFORE main.js. */
+(function () {
+  const nav = document.querySelector('.nav');
+  if (!nav) return;
+  const gap = 12;
+  function offset() {
+    return Math.max(0, nav.getBoundingClientRect().bottom) + gap;
+  }
+  function updateOffset() {
+    document.documentElement.style.setProperty('--nav-anchor-offset', Math.ceil(offset()) + 'px');
+  }
+  function go(hash) {
+    const target = document.getElementById(hash.slice(1));
+    if (!target) return;
+    updateOffset();
+    const root = document.scrollingElement || document.documentElement;
+    const y = target.getBoundingClientRect().top + root.scrollTop - offset();
+    window.scrollTo({top: Math.max(0, y), behavior: 'instant'});
+  }
+  window.addEventListener('click', function (e) {
+    const link = e.target.closest && e.target.closest('.nav a[href^="#"]');
+    if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    const hash = link.getAttribute('href');
+    if (!document.getElementById(hash.slice(1))) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    if (location.hash !== hash) history.pushState(null, '', hash);
+    go(hash);
+    requestAnimationFrame(function () { go(hash); });
+  }, true);
+  updateOffset();
+  window.addEventListener('resize', updateOffset);
+  if ('ResizeObserver' in window) new ResizeObserver(updateOffset).observe(nav);
+  window.addEventListener('load', function () { if (location.hash) go(location.hash); });
+  window.addEventListener('popstate', function () { if (location.hash) go(location.hash); });
+})();
+</script>
 <script src="assets/js/main.js"></script>
 <script>
 function setLang(lang) {
@@ -485,5 +605,6 @@ if(saved) setLang(saved);
   window.addEventListener('blur', release);
 })();
 </script>
+
 </body>
 </html>
