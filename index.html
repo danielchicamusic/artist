@@ -42,7 +42,7 @@
 .cursor, .cursor-ring { display: none; }
 
 /* TILT 3D + GLARE (portadas de releases, fotos de galeria e imagen del rider) */
-a.rel-card, .gallery-item, .rider-img-wrap {
+a.rel-card, .gallery-item, .rider-img-wrap, .event-flyer {
   position: relative;
   transition: transform .55s cubic-bezier(.2,.8,.2,1), box-shadow .55s ease, border-color .2s;
 }
@@ -54,6 +54,25 @@ a.rel-card, .gallery-item, .rider-img-wrap {
   background: radial-gradient(circle at var(--gx,50%) var(--gy,50%), rgba(255,255,255,.34) 0%, rgba(255,255,255,.10) 32%, rgba(255,255,255,0) 62%);
 }
 .tilt-active > .tilt-glare { opacity: 1; }
+
+/* EVENTO DESTACADO: tarjeta + flyer */
+.event-feature { display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); margin: 1rem 0 1.5rem; }
+.event-card--feature { padding: 2.5rem; justify-content: flex-start; }
+.event-card--feature .event-kicker { margin: 0 0 1.5rem; font-size: 10px; font-weight: 600; letter-spacing: .3em; text-transform: uppercase; color: var(--muted); }
+.event-card--feature .event-kicker span { margin: 0; font-size: inherit; font-weight: inherit; color: inherit; }
+.event-card--feature h3 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); line-height: 1.05; letter-spacing: -.02em; margin-bottom: 1rem; }
+.event-card--feature h4 { font-size: 1.15rem; font-weight: 600; color: var(--white); margin: 0; }
+.event-card--feature p { font-size: 14px; margin: .35rem 0 0; }
+.event-card--feature .event-date { font-size: clamp(2.2rem, 5vw, 3.4rem); letter-spacing: -.03em; line-height: 1; margin: 2.5rem 0 1.5rem; }
+.event-card--feature .event-btn { margin-top: 0; }
+.event-card--feature .event-spacer { flex: 1 1 auto; }
+.event-flyer { background: var(--black); cursor: pointer; overflow: hidden; }
+.event-flyer img { display: block; width: 100%; height: auto; }
+.event-flyer-hint { display: block; text-align: center; padding: 9px; font-size: 9px; letter-spacing: .14em; text-transform: uppercase; color: var(--teal); background: rgba(45,212,191,.08); }
+@media (max-width: 900px) {
+  .event-feature { grid-template-columns: 1fr; }
+  .event-card--feature { padding: 1.75rem; }
+}
 </style>
 </head>
 <body>
@@ -293,14 +312,46 @@ a.rel-card, .gallery-item, .rider-img-wrap {
     <h2 class="section-title" data-en>Next Gigs</h2>
     <h2 class="section-title" data-es>Próximos Eventos</h2>
 
+    <!-- EVENTO DESTACADO: One Festival, Manizales -->
+    <div class="event-feature">
+      <div class="event-card event-card--feature">
+        <div class="event-kicker"><span data-en>Next gig</span><span data-es>Próximo evento</span></div>
+        <h3>Manizales, Colombia</h3>
+        <h4>One Festival</h4>
+        <p>Ecoparque Los Yarumos</p>
+        <div class="event-spacer"></div>
+        <span class="event-date">03.01.2027</span>
+        <a href="https://es.ra.co/dj/danielchica" target="_blank" class="event-btn">
+          <span data-en>View Event</span>
+          <span data-es>Ver más</span>
+        </a>
+      </div>
+      <div class="event-flyer" role="button" tabindex="0" aria-label="One Festival, Manizales, 03.01.2027"
+           onclick="openLb('images/one-festival-2027.jpg')"
+           onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLb('images/one-festival-2027.jpg')}">
+        <img src="images/one-festival-2027.jpg" alt="Daniel Chica en One Festival, Ecoparque Los Yarumos, Manizales, 03 de enero de 2027">
+        <span class="event-flyer-hint"><span data-en>&#9650; Click to enlarge</span><span data-es>&#9650; Click para ampliar</span></span>
+      </div>
+    </div>
+
     <div class="events-grid">
 
       <!-- Evento 1 -->
       <div class="event-card">
-        <h3>Manizales, Colombia</h3>
-        <h4>ONE FESTIVAL</h4>
-        <span>03.01.2027</span>
-        <a href="https://onefestivalcol.com/" target="_blank" class="event-btn">
+        <h3>Ibiza, Spain</h3>
+        <h4>Jet Aparment </h4>
+        <span>03.09.2026</span>
+        <a href="https://es.ra.co/dj/danielchica" target="_blank" class="event-btn">
+          <span data-en>View Event</span>
+          <span data-es>Ver más</span>
+        </a>
+      </div>
+         <!-- Evento 2 -->
+      <div class="event-card">
+        <h3>Madrid, Spain</h3>
+        <h4>TBA </h4>
+        <span>2026</span>
+        <a href="https://es.ra.co/dj/danielchica" target="_blank" class="event-btn">
           <span data-en>View Event</span>
           <span data-es>Ver más</span>
         </a>
@@ -392,8 +443,8 @@ if(saved) setLang(saved);
   if (!window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  var SELECTOR = 'a.rel-card, .gallery-item, .rider-img-wrap';
-  var MAX_DEG  = { 'rel-card': 12, 'gallery-item': 7, 'rider-img-wrap': 5 };
+  var SELECTOR = 'a.rel-card, .gallery-item, .rider-img-wrap, .event-flyer';
+  var MAX_DEG  = { 'rel-card': 12, 'gallery-item': 7, 'rider-img-wrap': 5, 'event-flyer': 7 };
   var active = null, glare = null, raf = 0, mx = 0, my = 0;
 
   function maxFor(el) {
